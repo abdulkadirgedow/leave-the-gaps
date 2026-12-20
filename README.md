@@ -96,13 +96,6 @@ Versions in `requirements.txt` are pinned to the published environment. On diffe
 versions a difference between arms cannot be told apart from a difference between
 libraries.
 
-## Honest limits
-
-`EVIDENCE.md` lists three in full: the knock-out counter was not written on the control
-arms and so proves less than it appears to; the original figure-drawing code was never
-preserved; and the statistical analysis is a reconstruction that agrees with the shipped
-tables to 7e-13 rather than the original script. The paper states all three.
-
 ## Licence
 
 MIT for the code. The datasets are public on OpenML under their own licences and are not
