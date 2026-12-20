@@ -1,7 +1,7 @@
 # Leave the Gaps
 
-Code and data for ***Leave the Gaps: Deployment-Time Missingness and the Hidden Cost of
-Imputation in Tabular Foundation Models*.**
+Code and data for *Leave the Gaps: Deployment-Time Missingness and the Hidden Cost of
+Imputation in Tabular Foundation Models*.
 
 Tabular models are developed on curated, nearly complete tables and deployed on records
 with missing values, yet missing-value handling is almost always evaluated with
