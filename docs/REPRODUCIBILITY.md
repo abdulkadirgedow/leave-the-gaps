@@ -179,23 +179,11 @@ significance verdict, or whether an interval excludes zero — but a reader who 
 released code would get 0.012 where the table said 0.013, so all four have been corrected
 in `paper/tables/tab08_decomp.tex`.
 
-## 5. The manuscript's internal ordering
-
-```bash
-cd paper && make          # main.pdf is committed, but main.aux is not
-cd .. && python3 -I code/analysis/check_float_order.py paper/main.pdf paper/main.aux
-```
-
-Reads exact text coordinates from the compiled PDF with PyMuPDF and confirms every table,
-figure and equation is mentioned in the prose before it appears. `pdftotext` layout mode
-mis-orders pages containing vector figures and is not reliable for this; the coordinate
-approach is. Re-run it after any edit that moves text or floats.
-
 ## What is not verified
 
 The twelve manuscript figures are unverified as to provenance:
 cell 13 of the Phase 3 runner draws `Fig2_gap_vs_rate`, `Fig3_forest` and
-`Fig7_factorial_heatmap`, the three PNGs in `figures/run/`; rev9's `analysis.py` draws
-none. The twelve figures in `figures/paper/` were therefore drawn separately by code that
-is not archived. Their *content* is checkable against the tables and predictions they
+`Fig7_factorial_heatmap`, three PNGs that the original run emitted directly; rev9's `analysis.py` draws
+none. The twelve manuscript figures were therefore drawn separately by code that is not
+archived and is not in this repository. Their *content* is checkable against the tables and predictions they
 plot; their generating code is not.

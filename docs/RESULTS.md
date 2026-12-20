@@ -199,7 +199,7 @@ Source: `data/tables/dataset_manifest.csv`. 18 datasets, 522–5,404 rows, posit
 ## What is not here
 
 - **E2, E3b, E4** are registered in `code/experiment/rev9/config.py` and were never run. E3b (TabICL arms) is the most valuable of the three: the existing data already places TabICL at 0.8035, within 0.008 of the knock-out arm (0.8115) and far from the built-in pathway (0.8446), which is independent support for the indicator account from a different model family.
-- **The figure-drawing code.** The twelve figures are in `paper/figs/`; every quantity they display is in the tables above, but the exact renderings cannot be reproduced. See `CODE_PROVENANCE.md`.
+- **The figure-drawing code.** The twelve figures appear only in the manuscript; every quantity they display is in the tables above, but the exact renderings cannot be reproduced. See `CODE_PROVENANCE.md`.
 
 ## Verifying all of this
 

@@ -22,10 +22,10 @@ It replaces an earlier note called `MISSING_CODE.md`, written when the gap was s
 
 ## The one real gap: figure code
 
-The scripts that drew Figures 1–12 were never preserved. The figures themselves are in
-`paper/figs/` (and as `FigN.pdf` in `paper-sn/` for the Springer build), and every quantity
-they display is in the released tables and predictions, so the content is reproducible. The
-exact renderings are not.
+The scripts that drew Figures 1–12 were never preserved. The figures themselves appear only in the
+manuscript, which is not part of this repository, but every quantity they display is in the
+released tables and predictions, so their content is checkable. The exact renderings are
+not reproducible.
 
 A warning about `code/figures/` in the working repository, which is **not** part of this
 release. That directory draws an *alternative* set of twelve plots from the released data.
