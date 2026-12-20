@@ -2,8 +2,8 @@
 """Check that this repository holds every artefact the paper says it holds.
 
 Appendix E of the paper maps each table, figure and quantitative claim to the file that
-produces it. This script reads that list — reproduced below so the check does not depend
-on having the LaTeX source — and reports anything missing.
+produces it. This script reads that list, reproduced below so the check does not depend
+on having the LaTeX source, and reports anything missing.
 
 Run it before publishing the repository or minting an archive DOI:
 
@@ -115,7 +115,7 @@ def main() -> int:
         got = len(list(d.glob("*.npz"))) if d.is_dir() else 0
         ok = got == n
         if not ok:
-            preds_missing.append(f"data/{sub}: {got} of {n} .npz — {what}")
+            preds_missing.append(f"data/{sub}: {got} of {n} .npz, {what}")
         print(f"  {'ok  ' if ok else 'MISS'} data/{sub:22s} {got:>5} of {n:>5}  {what}")
 
     print("\n" + "-" * 72)
