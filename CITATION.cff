@@ -47,8 +47,7 @@ keywords:
 license: MIT
 repository-code: 'https://github.com/abdulkadirgedow/leave-the-gaps'
 version: '1.0.0'
-# Zenodo fills the DOI in automatically on the archived record. Once it exists,
-# add it here as:  doi: 10.5281/zenodo.XXXXXXX
+doi: 10.5281/zenodo.25445299
 date-released: '2026-12-20'
 preferred-citation:
   type: article
