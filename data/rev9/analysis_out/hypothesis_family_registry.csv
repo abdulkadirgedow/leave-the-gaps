@@ -1,0 +1,10 @@
+family,n_comparisons,correction,description
+E1-total,8,Holm (within family),"built-in vs external mean, 8 scenario x mechanism cells (replication over 5 splits)"
+E1-indicator,8,Holm (within family),"built-in vs indicator knock-out (fill held fixed), 8 cells"
+E1-fill,8,Holm (within family),"knock-out vs external mean (indicator absent in both; fill scale differs), 8 cells"
+E3a-builtin-vs-mean,8,Holm (within family),"E3a: builtin vs mean, 8 cells"
+E3a-builtin-vs-ko,8,Holm (within family),"E3a: builtin vs ko, 8 cells"
+E3a-ko-vs-mean,8,Holm (within family),"E3a: ko vs mean, 8 cells"
+E6-xgb_native-vs-xgb_mean,4,Holm (within family),"E6: xgb_native vs xgb_mean, test-only, 4 mechanisms"
+E6-xgb_native_aug-vs-xgb_mean,4,Holm (within family),"E6: xgb_native_aug vs xgb_mean, test-only, 4 mechanisms"
+E6-xgb_native_aug-vs-xgb_native,4,Holm (within family),"E6: xgb_native_aug vs xgb_native, test-only, 4 mechanisms"

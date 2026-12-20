@@ -1,0 +1,27 @@
+\begin{table}[!b]
+\centering
+\caption{Decomposition of the built-in advantage over external mean imputation.}
+\label{tab:decomp}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{}lllllr@{}}
+\toprule
+Scenario & Mechanism & Total & Indicator & Fill value & Ind.\ share \\
+\midrule
+                 & MCAR  & 0.040 [0.029, 0.051] & 0.031 [0.022, 0.041], $p<.001$ & 0.009 [0.005, 0.014], $p<.001$     & 77\% \\
+                 & MAR   & 0.040 [0.029, 0.051] & 0.030 [0.023, 0.038], $p<.001$ & 0.010 [0.005, 0.015], $p<.001$     & 76\% \\
+Test-only        & MNAR  & 0.044 [0.031, 0.057] & 0.042 [0.031, 0.055], $p<.001$ & 0.001 [$-0.002$, 0.006], $p=.67$   & 97\% \\
+                 & MNAR2 & 0.051 [0.038, 0.065] & 0.044 [0.033, 0.056], $p<.001$ & 0.007 [0.003, 0.012], $p=.012$     & 86\% \\
+\addlinespace
+                 & MCAR  & 0.015 [0.009, 0.022] & 0.012 [0.007, 0.018], $p<.001$ & 0.003 [0.001, 0.004], $p=.004$     & 81\% \\
+                 & MAR   & 0.008 [0.005, 0.013] & 0.007 [0.004, 0.011], $p<.001$ & 0.001 [0.000, 0.002], $p=.022$     & 85\% \\
+Train-and-test   & MNAR  & 0.012 [0.008, 0.019] & 0.014 [0.009, 0.020], $p<.001$ & $-0.001$ [$-0.004$, 0.000], $p=.65$ & 111\% \\
+                 & MNAR2 & 0.017 [0.010, 0.025] & 0.016 [0.010, 0.024], $p<.001$ & 0.001 [0.000, 0.002], $p=.39$     & 95\% \\
+\midrule
+Pooled & Test-only      & 0.043 [0.032, 0.055] & 0.037 [0.028, 0.046] & 0.007 [0.003, 0.011]          & 84\% \\
+       & Train-and-test & 0.013 [0.008, 0.020] & 0.012 [0.008, 0.018] & 0.001 [$-0.000$, 0.002]       & 93\% \\
+\bottomrule
+\end{tabular}}
+\floatnote{TabPFN-3, $\Delta$AUC, Eq.~\eqref{eq:decomp}. Indicator: built-in $-$ knock-out (KO). Fill value: KO $-$ external mean. Ind.\ share: the indicator component as a percentage of the total. Dataset-level means over 5 splits $\times$ 3 rates $\times$ 3 mask seeds, with cluster-bootstrap 95\% CIs; Holm-adjusted Wilcoxon $p$ within each family of eight cells.}
+\end{table}

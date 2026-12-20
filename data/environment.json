@@ -1,0 +1,45 @@
+{
+ "timestamp_utc": "2026-09-12T02:18:54.450969",
+ "python": "3.12.13 (main, Mar  4 2026, 09:23:07) [GCC 11.4.0]",
+ "platform": "Linux-6.12.90+-x86_64-with-glibc2.35",
+ "torch": "2.10.0+cu128",
+ "cuda": "12.8",
+ "gpu": "Tesla T4",
+ "cudnn_deterministic": true,
+ "packages": {
+  "tabpfn": "8.5.0",
+  "tabicl": "2.2.0",
+  "xgboost": "3.4.1",
+  "scikit-learn": "1.6.1",
+  "numpy": "2.0.2",
+  "pandas": "2.3.3",
+  "scipy": "1.16.3",
+  "statsmodels": "0.14.6",
+  "openml": "0.15.1"
+ },
+ "config": {
+  "TABPFN_MODEL_VERSION": "v3",
+  "MECHANISMS": [
+   "MCAR",
+   "MAR",
+   "MNAR",
+   "MNAR2"
+  ],
+  "RATES": [
+   0.1,
+   0.3,
+   0.5
+  ],
+  "SCENARIOS": [
+   "test_only",
+   "train_test"
+  ],
+  "N_SEEDS": 3,
+  "MODEL_SET": "core",
+  "SPLIT_SEED": 42,
+  "MAR_OBS_FRACTION": 0.25,
+  "BETA": 1.0
+ },
+ "tabpfn_model_path": "/root/.cache/tabpfn/tabpfn-v3-classifier-v3_default.ckpt",
+ "tabicl_checkpoint": "tabicl-classifier-v2-20260212.ckpt"
+}

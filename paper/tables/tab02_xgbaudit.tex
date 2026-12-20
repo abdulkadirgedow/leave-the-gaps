@@ -1,0 +1,17 @@
+\begin{table}[!b]
+\centering
+\caption{XGBoost default-split-direction audit with complete training data.}
+\label{tab:xgbaudit}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value \\
+\midrule
+Datasets audited / total splits & 18 / 22{,}462 \\
+Fraction of splits sending missing values to the left child & 0.000 on every dataset \\
+$\max \left| P(y \mid \mathrm{NaN}) - P(y \mid +\infty) \right|$, 30\%-masked test rows & 0.0 on every dataset \\
+\bottomrule
+\end{tabular}
+\floatnote{XGBoost 3.4.1, library defaults.}
+\end{table}

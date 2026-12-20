@@ -1,0 +1,38 @@
+\begin{table}[!t]
+\centering
+\caption{The decomposition on naturally occurring missingness, every dataset shown.}
+\label{tab:natural}
+\footnotesize
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Setting & Dataset & Total & Indicator & Fill value \\
+\midrule
+Natural, train \& test & colic & $+$0.0015 & $+$0.0024 & $-$0.0009 \\
+ & cylinder-bands & $+$0.0053 & $+$0.0163 & $-$0.0110 \\
+ & hepatitis & $-$0.0027 & $+$0.0041 & $-$0.0068 \\
+ & sick & $+$0.0001 & $+$0.0003 & $-$0.0002 \\
+\addlinespace
+\textit{mean} ($n=4$) & & \textbf{$+$0.0011} \,3/4 & \textbf{$+$0.0058} \,4/4 & \textbf{$-$0.0047} \,0/4 \\
+\textit{p} (floor 0.125) & & 0.625 & 0.125 & 0.125 \\
+\midrule
+Natural, test-only & cylinder-bands & $-$0.0178 & $-$0.0159 & $-$0.0019 \\
+ & hepatitis & $-$0.0022 & $+$0.0041 & $-$0.0062 \\
+ & sick & $-$0.0018 & $-$0.0018 & $+$0.0000 \\
+\addlinespace
+\textit{mean} ($n=3$) & & \textbf{$-$0.0072} \,0/3 & \textbf{$-$0.0045} \,1/3 & \textbf{$-$0.0027} \,1/3 \\
+\textit{p} (floor 0.250) & & 0.250 & 0.750 & 0.500 \\
+\midrule
+\textit{Simulated, test-only} & \textit{18 datasets} & \textit{$+$0.0435} & \textit{$+$0.0367} & \textit{$+$0.0070} \\
+\bottomrule
+\end{tabular}
+\floatnote{TabPFN-3, $\Delta$AUC against external mean imputation, Eq.~\eqref{eq:decomp};
+dataset-level means over ten repeated stratified splits. Indicator: built-in $-$ knock-out.
+Fill value: knock-out $-$ external mean. Counts beside each mean give the datasets on which
+the component was positive. Because inference is at the dataset level, $n$ is three or four
+here, and the two-sided signed-rank statistic is discrete: the floor is the smallest
+attainable $p$, so no comparison in this table can reach $\alpha=0.05$ whatever the effect
+size. No interval estimates are given, as a cluster bootstrap over three clusters is not
+trustworthy; the full sample is printed instead. The final row repeats the pooled test-only
+simulated result from Table~\ref{tab:decomp} for comparison.}
+\end{table}

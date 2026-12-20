@@ -1,0 +1,48 @@
+{
+ "versions": {
+  "tabpfn": "8.5.0",
+  "tabicl": "?",
+  "xgboost": "3.4.1",
+  "sklearn": "1.6.1",
+  "numpy": "2.1.3",
+  "torch": "2.11.0+cu130",
+  "scipy": "1.16.3",
+  "pandas": "2.3.3"
+ },
+ "config": {
+  "model": "xgb",
+  "arms": [
+   "xgb_native",
+   "xgb_native_aug",
+   "xgb_mean"
+  ],
+  "mechanisms": [
+   "MCAR",
+   "MAR",
+   "MNAR",
+   "MNAR2"
+  ],
+  "scenarios": [
+   "to"
+  ],
+  "splits": [
+   42
+  ],
+  "seeds": [
+   0,
+   1,
+   2
+  ]
+ },
+ "args": {
+  "exp": "E6",
+  "out": "/kaggle/working/results",
+  "device": "cuda",
+  "shard": "0/2",
+  "dataset_subset": "",
+  "dryrun": false,
+  "synthetic": false,
+  "save_preds": true,
+  "verbose": false
+ }
+}

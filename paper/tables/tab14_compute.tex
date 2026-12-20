@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\caption{Measured cost per predictor-condition evaluation.}
+\label{tab:compute}
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llrr@{}}
+\toprule
+Run & Configuration & Mean seconds per evaluation & Total hours \\
+\midrule
+Original & TabPFN-3 built-in                   & 1.676 & 0.603 \\
+         & TabPFN-3 $+$ mean                   & 1.636 & 0.589 \\
+         & TabPFN-3 $+$ mean $+$ ext.\ indicator & 1.859 & 0.669 \\
+         & TabPFN-3 $+$ MICE-style             & 2.035 & 0.733 \\
+         & TabPFN-3 $+$ MissForest-style       & 10.174 & 3.663 \\
+         & TabICL built-in                     & 1.248 & 0.449 \\
+\addlinespace
+Revision & TabPFN-3 built-in / knock-out / mean (E1)   & 1.95 / 1.18 / 2.01 & 3.51 / 2.13 / 3.62 \\
+         & TabPFN-2.5 built-in / knock-out / mean (E3a)& 2.27 / 1.87 / 2.31 & 0.82 / 0.67 / 0.83 \\
+         & XGBoost native / native, masked training / mean (E6) & 0.24 / 0.49 / 0.27 & 0.04 / 0.09 / 0.05 \\
+\bottomrule
+\end{tabular}
+\floatnote{Two NVIDIA T4 GPUs, 4 CPU cores, 29\,GB RAM; imputer fitting is included where applicable. Original run: pooled over both scenarios; the full run, all ten configurations, took 6.82 hours. Revision experiments: 11.8 hours in total. In the knock-out arm the fitted built-in model is reused, so only prediction time is counted.}
+\end{table}

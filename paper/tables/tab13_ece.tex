@@ -1,0 +1,16 @@
+\begin{table}[htbp]
+\centering
+\caption{Binning sensitivity of the ECE ranking.}
+\label{tab:ece}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Scenario & Kendall $\tau$ & Built-in ranked best & Configurations taking top rank \\
+\midrule
+Test-only      & 0.955--1.000 & 16 of 16 & TabPFN-3 built-in only \\
+Train-and-test & 0.556--1.000 & 6 of 16  & six different configurations \\
+\bottomrule
+\end{tabular}
+\floatnote{Four mechanisms $\times$ four alternative binnings (5, 15 and 20 equal-width; 15 equal-mass), original run. $\tau$ is Kendall's rank correlation with the primary 10-bin ranking.}
+\end{table}

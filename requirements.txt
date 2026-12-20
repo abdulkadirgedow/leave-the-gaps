@@ -1,0 +1,29 @@
+# Pinned to the versions recorded in data/environment.json for the
+# September 2026 Phase 3 run (Python 3.12.13, CUDA 12.8, Tesla T4).
+#
+# The analysis scripts in code/analysis/ need only numpy, pandas, scipy and
+# scikit-learn. The remaining pins document the run environment and are
+# required to re-execute the experiment, not to check it.
+
+# --- needed by code/analysis/ ---
+numpy==2.0.2
+pandas==2.3.3
+scipy==1.16.3
+scikit-learn==1.6.1
+
+# --- run environment: predictors ---
+tabpfn==8.5.0
+tabicl==2.2.0
+xgboost==3.4.1
+
+# --- run environment: data and statistics ---
+openml==0.15.1
+statsmodels==0.14.6
+
+# --- torch: install the build matching your CUDA version ---
+# The run used torch 2.10.0+cu128 from the PyTorch CUDA 12.8 index:
+#   pip install torch==2.10.0 --index-url https://download.pytorch.org/whl/cu128
+torch==2.10.0
+
+# --- optional: code/analysis/check_float_order.py only ---
+PyMuPDF>=1.24

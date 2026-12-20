@@ -1,0 +1,34 @@
+\begin{table}[htbp]
+\centering
+\caption{Per-dataset decomposition of the built-in advantage.}
+\label{tab:perdatasetdecomp}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{Test-only} & \multicolumn{3}{c}{Train-and-test} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Dataset & Total & Indicator & Fill & Total & Indicator & Fill \\
+\midrule
+pc1                     & 0.0960 & 0.0765 & 0.0195    & 0.0594  & 0.0547 & 0.0047 \\
+banknote-authentication & 0.0834 & 0.0805 & 0.0029    & 0.0065  & 0.0058 & 0.0007 \\
+churn                   & 0.0793 & 0.0651 & 0.0142    & 0.0148  & 0.0124 & 0.0024 \\
+wilt                    & 0.0612 & 0.0516 & 0.0095    & 0.0066  & 0.0067 & $-0.0002$ \\
+phoneme                 & 0.0575 & 0.0495 & 0.0080    & 0.0060  & 0.0071 & $-0.0011$ \\
+spambase                & 0.0532 & 0.0196 & 0.0336    & 0.0033  & 0.0019 & 0.0014 \\
+kc1                     & 0.0514 & 0.0378 & 0.0136    & 0.0187  & 0.0185 & 0.0002 \\
+ozone-level-8hr         & 0.0458 & 0.0437 & 0.0021    & 0.0161  & 0.0121 & 0.0040 \\
+pc4                     & 0.0433 & 0.0373 & 0.0061    & 0.0194  & 0.0186 & 0.0008 \\
+qsar-biodeg             & 0.0393 & 0.0349 & 0.0044    & 0.0166  & 0.0149 & 0.0018 \\
+pc3                     & 0.0384 & 0.0332 & 0.0052    & 0.0158  & 0.0138 & 0.0021 \\
+ilpd                    & 0.0288 & 0.0336 & $-0.0048$ & 0.0047  & 0.0036 & 0.0011 \\
+climate-model-crashes   & 0.0275 & 0.0266 & 0.0010    & 0.0071  & 0.0116 & $-0.0044$ \\
+credit-g                & 0.0204 & 0.0146 & 0.0058    & 0.0139  & 0.0127 & 0.0012 \\
+wdbc                    & 0.0165 & 0.0165 & 0.0000    & 0.0038  & 0.0040 & $-0.0002$ \\
+blood-transfusion       & 0.0156 & 0.0162 & $-0.0005$ & 0.0140  & 0.0126 & 0.0014 \\
+diabetes                & 0.0130 & 0.0117 & 0.0013    & 0.0064  & 0.0043 & 0.0021 \\
+kc2                     & 0.0124 & 0.0125 & $-0.0001$ & $-0.0001$ & 0.0022 & $-0.0023$ \\
+\bottomrule
+\end{tabular}
+\floatnote{TabPFN-3, five splits; mean over mechanisms, rates, seeds and splits. Total $=$ built-in $-$ mean; indicator $=$ built-in $-$ knock-out; fill $=$ knock-out $-$ mean.}
+\end{table}

@@ -1,0 +1,23 @@
+\begin{table}[tbp]
+\centering
+\caption{Association between excess distribution shift and the AUC penalty.}
+\label{tab:shift}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lllrr@{}}
+\toprule
+Scenario & Shift measure & $\beta$ [95\% CI] & Holm $p$ & Spearman $\rho$ \\
+\midrule
+               & Wasserstein-1                  & $+0.0037$ [0.0022, 0.0052]     & $<0.001$ & 0.57 \\
+               & $|\log$ variance ratio$|$      & $+0.0086$ [0.0070, 0.0102]     & $<0.001$ & 0.42 \\
+Test-only      & Standardised mean difference   & $+0.0028$ [0.0013, 0.0043]     & 0.0014   & 0.30 \\
+               & Population stability index     & $+0.0008$ [$-0.0019$, 0.0035]  & 0.55     & 0.29 \\
+\addlinespace
+               & Wasserstein-1                  & $+0.0027$ [0.0016, 0.0037]     & $<0.001$ & 0.001 \\
+               & $|\log$ variance ratio$|$      & $+0.0015$ [0.0003, 0.0028]     & 0.031    & 0.39 \\
+Train-and-test & Standardised mean difference   & $+0.0020$ [0.0009, 0.0031]     & 0.0013   & 0.07 \\
+               & Population stability index     & $+0.0015$ [0.0004, 0.0027]     & 0.021    & $-0.35$ \\
+\bottomrule
+\end{tabular}
+\floatnote{TabPFN-3's three external imputers, original run. Shift enters as a standardised rank, adjusting for rate and imputer; $\rho$ is the dataset-level Spearman correlation.}
+\end{table}

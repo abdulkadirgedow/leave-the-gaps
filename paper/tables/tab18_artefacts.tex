@@ -1,0 +1,42 @@
+\begin{table}[htbp]
+\centering
+\caption{Mapping from each result in this paper to the artefact that produces it.}
+\label{tab:artefacts}
+\footnotesize
+\urlstyle{tt}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}ll>{\raggedright\arraybackslash}p{0.46\textwidth}@{}}
+\toprule
+Result & Run & Artefact \\
+\midrule
+Table~\ref{tab:xgbaudit} (XGBoost audit)      & original & \path{tables/T4_xgboost_default_direction.csv} \\
+Table~\ref{tab:rates} (realised rates)        & original & \path{tables/T3_realised_missingness.csv}; per-condition detail in \path{tables/realised_missingness_detail.csv} \\
+Table~\ref{tab:datasets} (datasets)           & original & \path{tables/dataset_manifest.csv}; exclusions in \path{tables/dataset_excluded.csv} \\
+Table~\ref{tab:primary} (primary contrast)    & original & \path{tables/T5_primary_builtin_vs_mean.csv} \\
+Table~\ref{tab:grid} (predictor $\times$ pathway) & original & \path{tables/T6_factorial_means.csv} \\
+Table~\ref{tab:shift} (shift association)     & original & \path{tables/T8_shift_vs_penalty.csv} \\
+Table~\ref{tab:perdataset} (per-dataset)      & original & \path{tables/T10_per_dataset_primary.csv} \\
+Table~\ref{tab:ece} (ECE binning)             & original & \path{tables/T7b_ece_bin_sensitivity.csv} \\
+Table~\ref{tab:compute} (cost), original rows & original & \path{fit_seconds} in \path{phase3_results.csv} \\
+\addlinespace
+Section~\ref{sec:where} (effect by rate)      & original & \path{tables/T5b_primary_by_rate.csv} \\
+Section~\ref{sec:imputers} (imputer and predictor contrasts) & original & \path{tables/T6b_pathway_and_model_contrasts.csv} \\
+Section~\ref{sec:extind} (external indicators, TabICL) & original & \path{tables/T9_secondary_contrasts.csv}; \path{implementation_diagnostics.json} \\
+Section~\ref{sec:calibration} (calibration contrasts) & original & \path{tables/T7_calibration_contrasts.csv} \\
+Section~\ref{sec:native} (loaded-model pathway) & original & \path{implementation_diagnostics.json} \\
+Section~\ref{sec:design} (environment, configuration) & original & \path{environment.json} \\
+\addlinespace
+Table~\ref{tab:decomp}, Table~\ref{tab:perdatasetdecomp}, Figure~\ref{fig:decomp}(a,\,b) & E1 & \path{rev9/analysis_out/E1_decomposition.csv}; \path{E1_total_by_cell.csv} \\
+Table~\ref{tab:hetero}, Table~\ref{tab:influence} & E1 & \path{rev9/analysis_out/E1_heterogeneity_*.csv}; \path{E1_influence_*.csv}; \path{E1_split_sensitivity.csv} \\
+Figure~\ref{fig:reliability} (reliability curves) & E1 & \path{rev9/results/preds/} (built-in, knock-out and mean arms) \\
+Section~\ref{sec:calibration} (slope, intercept) & E1 & \path{rev9/analysis_out/E1_cal_slope_*.csv}; \path{E1_cal_intercept_*.csv} \\
+Figure~\ref{fig:decomp}(c,\,d) (TabPFN-2.5)   & E3a & \path{rev9/analysis_out/E3a_contrasts.csv} \\
+Section~\ref{sec:xgboost} (masked training)   & E6 & \path{rev9/analysis_out/E6_contrasts.csv} \\
+Table~\ref{tab:natural}, Section~\ref{sec:natural} (natural missingness) & E5 & \path{rev9/results_natural/E5_natural.csv} (350 evaluations); dataset characteristics in \path{E5_dataset_summary.csv}; derived components in \path{rev9/analysis_out/E5_decomposition.csv}; table built by \path{code/analysis/make_e5_table.py} \\
+\addlinespace
+Row-level predictions, all original-run evaluations & original & \path{preds/*.npz} \\
+Train--test split indices                     & original & \path{splits/} \\
+\bottomrule
+\end{tabular}
+\floatnote{All original-run artefacts derive from \texttt{phase3\_results.csv}, which holds one row per predictor-condition evaluation (12{,}960 rows) with AUC, Brier score, five ECE variants, log loss, realised rates, measured time and the eight distribution-shift measures. Revision-experiment artefacts (E1, E3a, E6; Section~\ref{sec:knockout}) derive from the per-evaluation shards in \path{rev9/results/}, which log a per-row knock-out call counter so that the ablation can be audited. The natural-missingness experiment (E5; Section~\ref{sec:natural}) is held separately in \path{rev9/results_natural/} because it uses no generated masks and therefore none of the mask-seed or realised-rate columns; its knock-out counter is non-zero on all 70 knock-out evaluations and zero on all others.}
+\end{table}

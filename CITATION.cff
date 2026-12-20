@@ -1,0 +1,68 @@
+cff-version: 1.2.0
+title: >-
+  Leave the Gaps: Deployment-Time Missingness and the Hidden Cost of Imputation
+  in Tabular Foundation Models — experiment code and artefacts
+message: >-
+  If you use these artefacts, please cite the paper listed under
+  preferred-citation.
+type: software
+authors:
+  - given-names: Abdulkadir Salad
+    family-names: Gedow
+    affiliation: >-
+      Department of Software Engineering, Daffodil International University,
+      Dhaka, Bangladesh
+  - given-names: Md. Abdul
+    family-names: Kader
+    affiliation: >-
+      Department of Software Engineering, Daffodil International University,
+      Dhaka, Bangladesh
+  - given-names: Abdullah B
+    family-names: Nasser
+    affiliation: >-
+      School of Technology and Innovation, University of Vaasa, Vaasa, Finland
+  - given-names: Md Shohel
+    family-names: Sayeed
+    affiliation: >-
+      Faculty of Information Science and Technology, Multimedia University,
+      Melaka, Malaysia
+abstract: >-
+  Experiment code, row-level predictions, row-level metrics, train/test split
+  indices, the environment record and run configuration, and the generated
+  statistical tables for a study comparing a tabular foundation model's built-in
+  missing-value pathway with external imputation under four rate-matched
+  missingness mechanisms on 18 OpenML datasets: 12,960 evaluations in the
+  original run and 25,272 in the revision experiments. Includes verification
+  scripts that recompute every published contrast from the row-level results and
+  check the paper's printed tables against the released data.
+keywords:
+  - missing data
+  - deployment-time missingness
+  - data quality
+  - model evaluation
+  - tabular foundation models
+  - missingness indicator
+# Dual: MIT for everything under code/, CC-BY-4.0 for the data. CFF takes one
+# value, so the code licence is declared here and LICENSE states both.
+license: MIT
+repository-code: 'https://github.com/abdulkadirgedow/leave-the-gaps'
+version: '1.0.0'
+# Zenodo fills the DOI in automatically on the archived record. Once it exists,
+# add it here as:  doi: 10.5281/zenodo.XXXXXXX
+date-released: '2026-12-20'
+preferred-citation:
+  type: article
+  title: >-
+    Leave the Gaps: Deployment-Time Missingness and the Hidden Cost of
+    Imputation in Tabular Foundation Models
+  authors:
+    - given-names: Abdulkadir Salad
+      family-names: Gedow
+    - given-names: Md. Abdul
+      family-names: Kader
+    - given-names: Abdullah B
+      family-names: Nasser
+    - given-names: Md Shohel
+      family-names: Sayeed
+  year: 2026
+  # Journal, volume, pages and DOI to be filled in once accepted.

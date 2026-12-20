@@ -1,0 +1,29 @@
+\begin{table}[tbp]
+\centering
+\caption{Predictor $\times$ pathway grid: mean AUC, ECE and Brier score.}
+\label{tab:grid}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll cc cc cc@{}}
+\toprule
+& & \multicolumn{2}{c}{AUC $\uparrow$} & \multicolumn{2}{c}{ECE $\downarrow$} & \multicolumn{2}{c}{Brier $\downarrow$} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(lr){7-8}
+Predictor & Pathway & \textsc{to} & \textsc{tt} & \textsc{to} & \textsc{tt} & \textsc{to} & \textsc{tt} \\
+\midrule
+TabPFN-3 & Built-in                     & \textbf{0.8446} & \textbf{0.8486} & \textbf{0.0470} & 0.0379 & \textbf{0.1002} & \textbf{0.0955} \\
+         & MissForest-style             & 0.8284 & 0.8394 & 0.0584 & 0.0386 & 0.1052 & 0.0978 \\
+         & MICE-style                   & 0.8079 & 0.8368 & 0.0664 & 0.0387 & 0.1124 & 0.0989 \\
+         & Mean                         & 0.8012 & 0.8371 & 0.0754 & \textbf{0.0374} & 0.1224 & 0.0989 \\
+         & Mean $+$ ext.\ indicator     & 0.8012 & 0.8354 & 0.0754 & 0.0375 & 0.1224 & 0.0992 \\
+\addlinespace
+TabICL   & Built-in (internal mean)     & 0.8035 & 0.8383 & 0.0858 & 0.0389 & 0.1254 & 0.0986 \\
+\addlinespace
+XGBoost  & MissForest-style             & 0.7960 & 0.8030 & 0.1060 & 0.0977 & 0.1246 & 0.1216 \\
+         & Mean                         & 0.7677 & 0.8026 & 0.1196 & 0.0942 & 0.1402 & 0.1215 \\
+         & Built-in (default directions)& 0.7440 & 0.8058 & 0.1730 & 0.0977 & 0.1840 & 0.1220 \\
+\addlinespace
+Logistic regression & MICE-style        & 0.7597 & 0.8039 & 0.0933 & 0.0442 & 0.1477 & 0.1100 \\
+\bottomrule
+\end{tabular}
+\floatnote{Original run; ECE uses 10 equal-width bins. Values are averaged over datasets, mechanisms, rates and seeds. Best value per column in bold. Combinations not run are listed in Table~\ref{tab:coverage}.}
+\end{table}

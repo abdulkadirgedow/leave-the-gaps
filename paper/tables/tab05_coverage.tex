@@ -1,0 +1,20 @@
+\begin{table}[tbp]
+\centering
+\caption{Predictor $\times$ pathway coverage.}
+\label{tab:coverage}
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lllllll@{}}
+\toprule
+Predictor & Built-in pathway & Knock-out & Mean & MICE-style & MissForest-style & Mean $+$ ext.\ ind. \\
+\midrule
+TabPFN-3   & \cmark\,\textsf{R} (indicator $+$ fill) & \textsf{R} & \cmark\,\textsf{R} & \cmark & \cmark & \cmark \\
+TabPFN-2.5 & \textsf{R} (indicator $+$ fill)         & \textsf{R} & \textsf{R}         & \xmark & \xmark & \xmark \\
+TabICL     & \cmark\ (internal mean)                 & \xmark     & \xmark             & \xmark & \xmark & \xmark \\
+XGBoost    & \cmark\,\textsf{R} (default directions) & \xmark     & \cmark\,\textsf{R} & \xmark & \cmark & \xmark \\
+\quad trained on masked data & \textsf{R}            & \xmark     & \xmark             & \xmark & \xmark & \xmark \\
+Logistic regression & \xmark                         & \xmark     & \xmark             & \cmark & \xmark & \xmark \\
+\bottomrule
+\end{tabular}
+\floatnote{Original run: \cmark. Revision experiments (Section~\ref{sec:knockout}): \textsf{R}. A dash marks a combination that was not run.}
+\end{table}

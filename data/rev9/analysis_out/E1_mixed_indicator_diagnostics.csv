@@ -1,0 +1,11 @@
+,0
+converged,True
+singular_re,False
+n_warnings,1
+warnings,The MLE may be on the boundary of the parameter space.
+var_dataset,0.0001950072321006044
+vcomp,"{'ds_cell': np.float64(0.00020140755287304793), 'ds_split': np.float64(2.7247096410486154e-05)}"
+resid_sd,0.014453828262833247
+resid_skew,0.6906089153309937
+resid_kurt,7.097445219832814
+loglik,17229.298152716485

@@ -1,0 +1,3 @@
+dataset_id,name,reason
+3,kr-vs-kp,no numeric predictors after dropping non-numeric
+50,tic-tac-toe,no numeric predictors after dropping non-numeric

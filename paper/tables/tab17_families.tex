@@ -1,0 +1,44 @@
+\begin{table}[htbp]
+\centering
+\caption{Hypothesis families used for multiplicity control.}
+\label{tab:families}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.60\textwidth}r@{}}
+\toprule
+RQ & Family (comparison) & Tests \\
+\midrule
+RQ1 (primary) & TabPFN-3 built-in vs external mean, original run & 8 \\
+\addlinespace
+RQ2 & Mechanism contrasts relative to MCAR (MAR, MNAR, MNAR2), per scenario & 3 per scenario \\
+\addlinespace
+RQ3 & Built-in vs MICE-style; built-in vs MissForest-style; MissForest-style vs mean;
+      MICE-style vs mean (one family each) & 8 each \\
+\addlinespace
+RQ3 & Predictor effects at fixed pathway (TabPFN-3 vs XGBoost, MissForest-style; TabPFN-3 vs LR,
+      MICE-style; one family each) & 8 each \\
+\addlinespace
+RQ4 & XGBoost native vs mean imputation, original run & 8 \\
+\addlinespace
+RQ5 & ECE and Brier contrasts of the built-in pathway against each other configuration
+      (one family per metric and comparison) & 8 each \\
+\addlinespace
+RQ6 & Mean $+$ external indicator vs mean; built-in vs mean $+$ external indicator; TabICL vs
+      built-in; TabICL vs mean (one family each) & 8 each \\
+\addlinespace
+Shift & Association of penalty with four shift measures, per scenario & 4 per scenario \\
+\addlinespace
+RQ7 & E1: total, indicator and fill-value effects (one family each) & 8 each \\
+RQ7 & E1: indicator effect by rate & 6 \\
+RQ7 & E3a (TabPFN-2.5): built-in vs mean, built-in vs knock-out, knock-out vs mean
+      (one family each) & 8 each \\
+\addlinespace
+RQ5 & E1: Brier, ECE, $|$intercept$|$ and $|\log$ slope$|$, built-in vs mean and vs knock-out
+      (one family each) & 8 each \\
+\addlinespace
+RQ4 & E6: native vs mean, masked-training native vs mean, masked-training native vs native,
+      test-only (one family each) & 4 each \\
+\bottomrule
+\end{tabular}
+\floatnote{Holm's procedure was applied within each family. Unless stated otherwise, a family consists of the eight scenario $\times$ mechanism cells of one comparison.}
+\end{table}

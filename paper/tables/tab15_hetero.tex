@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\caption{Split sensitivity and between-dataset heterogeneity of the primary contrast.}
+\label{tab:hetero}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}ll rr rrl rl@{}}
+\toprule
+& & \multicolumn{2}{c}{Splits} & \multicolumn{3}{c}{Total effect} & \multicolumn{2}{c}{Indicator effect} \\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(lr){8-9}
+Scenario & Mechanism & Sign agr. & Split share & $\tau$ & $I^2$ & 95\% PI & $\tau$ & 95\% PI \\
+\midrule
+Test-only      & MCAR  & 96\% & 20\% & 0.0201 & 97\% & [$-0.0014$, 0.0798] & 0.0148 & [0.0001, 0.0598] \\
+Test-only      & MAR   & 99\% & 19\% & 0.0172 & 96\% & [0.0041, 0.0737]    & 0.0127 & [0.0038, 0.0550] \\
+Test-only      & MNAR  & 94\% & 19\% & 0.0228 & 98\% & [$-0.0030$, 0.0888] & 0.0197 & [0.0019, 0.0812] \\
+Test-only      & MNAR2 & 97\% & 17\% & 0.0242 & 97\% & [0.0016, 0.0989]    & 0.0191 & [0.0046, 0.0815] \\
+\addlinespace
+Train-and-test & MCAR  & 99\% & 22\% & 0.0055 & 98\% & [0.0020, 0.0243]    & 0.0048 & [0.0008, 0.0203] \\
+Train-and-test & MAR   & 96\% & 16\% & 0.0026 & 95\% & [0.0012, 0.0118]    & 0.0024 & [0.0007, 0.0105] \\
+Train-and-test & MNAR  & 92\% & 23\% & 0.0055 & 98\% & [0.0005, 0.0228]    & 0.0058 & [0.0011, 0.0246] \\
+Train-and-test & MNAR2 & 93\% & 18\% & 0.0072 & 98\% & [0.0010, 0.0301]    & 0.0068 & [0.0007, 0.0282] \\
+\bottomrule
+\end{tabular}
+\floatnote{TabPFN-3, five splits. Sign agreement: share of dataset $\times$ split combinations whose per-split effect has the sign of the dataset's five-split mean. Split share: within-dataset variance due to the split. Random-effects pooled estimate (DerSimonian--Laird) with between-dataset standard deviation (SD) $\tau$, $I^2$ and 95\% prediction interval (PI) for the total and the indicator effect.}
+\end{table}
