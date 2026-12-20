@@ -1,4 +1,4 @@
-# The Phase 2b pilot — not the published experiment
+# The Phase 2b pilot, not the published experiment
 
 `Phase2b_BiggerN_TFM_Missingness.ipynb` is the only original experiment code recovered from
 this project. **It did not produce any number in the paper.** It is the earlier pilot, and
@@ -39,5 +39,5 @@ and an export step.
 
 The ECE implementation, the model wrappers and the checkpointing loop are structurally
 close to what Phase 3 would have needed, so the notebook is a reasonable starting point if
-the Phase 3 code is being rebuilt rather than recovered. The generators are not — they are
+the Phase 3 code is being rebuilt rather than recovered. The generators are not; they are
 the part that changed.
