@@ -22,7 +22,7 @@ For the claims as the manuscript states them, with their wording and caveats, re
 | Train and test | MNAR | +0.0125 [+0.0062, +0.0208] | 15/18 | 0.0005 |
 | Train and test | MNAR2 | +0.0158 [+0.0101, +0.0234] | 18/18 | 6e-5 |
 
-Test-only advantage spans **+0.038 to +0.054**; train-and-test **+0.006 to +0.016** — a factor of **3.8** on the means.
+Test-only advantage spans **+0.038 to +0.054**; train-and-test **+0.006 to +0.016**, a factor of **3.8** on the means.
 
 Source: `data/tables/T5_primary_builtin_vs_mean.csv`. Eight of eight cells favour the built-in pathway.
 
@@ -54,7 +54,7 @@ Switching off only TabPFN's internal missingness indicator, while leaving its ow
 
 Source: `data/rev9/analysis_out/E1_decomposition.csv`. Pooled over the test-only mechanisms the indicator carries **84%** of the advantage (0.1470 of 0.1740). The decomposition is additive: total = indicator + fill value, with a maximum residual of 1.0e-16 across all eight cells.
 
-The share is informative only where the total is bounded away from zero. It is here, and it is not in the natural-missingness experiment below — which is why no share is reported there.
+The share is informative only where the total is bounded away from zero. It is here, and it is not in the natural-missingness experiment below, which is why no share is reported there.
 
 ## 4. Built-in against every alternative
 
@@ -75,8 +75,8 @@ The share is informative only where the total is bounded away from zero. It is h
 Source: `data/tables/T6b_pathway_and_model_contrasts.csv`, averaged over the four mechanisms, test-only. Four things in that table carry most of the paper's argument:
 
 1. **A stronger imputer narrows the gap without closing it.** MissForest leaves +0.0162 against mean imputation's +0.0434, so it removes 63% of the gap and the remainder is still significant.
-2. **Adding your own indicator columns changes nothing — exactly nothing.** `mean+ind` minus `mean` is +0.0000, a true zero on all 72 cells, because TabPFN-3's preprocessing already derives the same information and the appended columns are redundant. You cannot buy the built-in pathway's advantage from outside.
-3. **TabICL lands at mean imputation, not at the built-in pathway.** `tabicl__builtin - tabpfn__mean` is +0.0022 with a Holm p of 1 — indistinguishable. In-context learning is not what does the work; the indicator is.
+2. **Adding your own indicator columns changes nothing. exactly nothing.** `mean+ind` minus `mean` is +0.0000, a true zero on all 72 cells, because TabPFN-3's preprocessing already derives the same information and the appended columns are redundant. You cannot buy the built-in pathway's advantage from outside.
+3. **TabICL lands at mean imputation, not at the built-in pathway.** `tabicl__builtin - tabpfn__mean` is +0.0022 with a Holm p of 1, indistinguishable. In-context learning is not what does the work; the indicator is.
 4. **Built-in handling is not automatically good.** XGBoost's native missing routing is *worse* than imputing first, -0.0237. The result is about this mechanism in this architecture, not about built-in handling as a category.
 
 ## 5. Calibration
@@ -106,7 +106,7 @@ Source: `data/tables/T7_calibration_contrasts.csv`, contrast `tabpfn__builtin - 
 
 ## 6. Replication and controls
 
-**TabPFN-2.5 (E3a)** — 3 contrast(s), 24 scenario×mechanism cells
+**TabPFN-2.5 (E3a)**: 3 contrast(s), 24 scenario×mechanism cells
 
 | Contrast | Scenario | Mechanism | Δ [95% CI] | + | Holm p |
 |---|---|---|---|---|---|
@@ -135,7 +135,7 @@ Source: `data/tables/T7_calibration_contrasts.csv`, contrast `tabpfn__builtin - 
 | `ko - mean` | Train and test | MNAR | -0.0006 [-0.0027, +0.0010] | 10/18 | 1 |
 | `ko - mean` | Train and test | MNAR2 | -0.0002 [-0.0014, +0.0010] | 7/18 | 1 |
 
-**XGBoost masked training (E6)** — 3 contrast(s), 12 scenario×mechanism cells
+**XGBoost masked training (E6)**: 3 contrast(s), 12 scenario×mechanism cells
 
 | Contrast | Scenario | Mechanism | Δ [95% CI] | + | Holm p |
 |---|---|---|---|---|---|
@@ -159,7 +159,7 @@ Source: `data/tables/T7_calibration_contrasts.csv`, contrast `tabpfn__builtin - 
 | `natural-tt` | 4 | +0.0011 | +0.0058 (4/4 +) | -0.0047 | **0.125** |
 | `natural-to` | 3 | -0.0072 | -0.0045 (1/3 +) | -0.0027 | **0.250** |
 
-Source: `data/rev9/results_natural/`. **No comparison here can reach significance at any effect size** — inference is at the dataset level, so n is three or four and the two-sided signed-rank statistic has the floor shown.
+Source: `data/rev9/results_natural/`. **No comparison here can reach significance at any effect size**: inference is at the dataset level, so n is three or four and the two-sided signed-rank statistic has the floor shown.
 
 Two of the six intended datasets were unusable: `credit-approval` (0.006 missing), `mammography` (0.000 missing), both under the runner's 1% threshold.
 
@@ -169,7 +169,7 @@ The finding: the indicator component stays positive on every dataset, but the ne
 
 Source: `data/tables/T3_realised_missingness.csv`. The four mechanisms are *rate-matched*: each one's intercept is solved by bisection so the realised rate matches the target, which is what makes the mechanism and the rate independent factors rather than confounded ones.
 
-`code/analysis/verify_generators.py` checks this against the recovered generators and reports a maximum deviation of **0.0018** from nominal, against the runner's own assertion threshold of 0.02. The pilot's generators, kept in `code/pilot/` for contrast, were not rate-matched — they realised about 0.53 of the nominal rate on some mechanisms, which is why the pilot's numbers are not the published ones.
+`code/analysis/verify_generators.py` checks this against the recovered generators and reports a maximum deviation of **0.0018** from nominal, against the runner's own assertion threshold of 0.02. The pilot's generators, kept in `code/pilot/` for contrast, were not rate-matched: they realised about 0.53 of the nominal rate on some mechanisms, which is why the pilot's numbers are not the published ones.
 
 ## 9. The 18 datasets
 

@@ -12,10 +12,10 @@ It replaces an earlier note called `MISSING_CODE.md`, written when the gap was s
 | Experiment | Code | Results | Provenance |
 |---|---|---|---|
 | Phase 3 (the 12,960-evaluation main run) | present | present | recovered from Kaggle |
-| E1 — indicator knock-out, additive decomposition | present | present | recovered from Kaggle (rev9 notebook) |
-| E3a — TabPFN-2.5 replication | present | present | recovered from Kaggle (rev9 notebook) |
-| E6 — masked-training XGBoost | present | present | recovered from Kaggle (rev9 notebook) |
-| E5 — naturally incomplete datasets | present | present | written in rev9, run 2026-11-25 |
+| E1: indicator knock-out, additive decomposition | present | present | recovered from Kaggle (rev9 notebook) |
+| E3a: TabPFN-2.5 replication | present | present | recovered from Kaggle (rev9 notebook) |
+| E6: masked-training XGBoost | present | present | recovered from Kaggle (rev9 notebook) |
+| E5: naturally incomplete datasets | present | present | written in rev9, run 2026-11-25 |
 | E2, E3b, E4 | present | never run | registered in `config.py`, no results exist |
 | Statistical analysis | **reconstructed** | n/a | see below |
 | The twelve manuscript figures | **gone** | figures present | original code never preserved and not reconstructed; see below |
@@ -57,12 +57,12 @@ happen not to expose.
 
 Kept because it saves repeating the search.
 
-Four archives were checked and contain no source file of any kind — 14,720 files, no `.py`,
+Four archives were checked and contain no source file of any kind (14,720 files, no `.py`,
 no `.ipynb`, no `.sh`:
 
 - `phase3_export.zip`, in two copies with identical file lists. Results, tables, splits,
   predictions, environment record. No source.
-- `tierb_cpu.zip`, `tierb_gpu.zip`, `tierc_gpu.zip` — **a different study**: 11,264 result
+- `tierb_cpu.zip`, `tierb_gpu.zip`, `tierc_gpu.zip` are **a different study**: 11,264 result
   rows and 13,180 prediction files on reject inference under selective labelling in credit
   scoring (IPW, fuzzy augmentation, self-learning, Heckman, parcelling, across australian,
   german, gmsc, hmeq, home_credit, lending_club, polish, taiwan, taiwan_bankruptcy). Zero
@@ -71,11 +71,11 @@ no `.ipynb`, no `.sh`:
 The lead that worked: every config in those archives writes to `/kaggle/working/`, and
 Phase 3's `environment.json` records a Tesla T4 on CUDA 12.8, which fits Kaggle's free GPU
 tier. Kaggle retains notebook version history even after the editor contents are replaced.
-Three notebooks came back that way — two Phase 3 notebooks, then the rev9 notebook carrying
+Three notebooks came back that way: two Phase 3 notebooks, then the rev9 notebook carrying
 E1, E3a and E6. `code/experiment/README.md` sets out which notebook produced what.
 
 The only piece of original experiment code that did *not* come from that search is
-`code/pilot/Phase2b_BiggerN_TFM_Missingness.ipynb`, which is the wrong run — see
+`code/pilot/Phase2b_BiggerN_TFM_Missingness.ipynb`, which is the wrong run; see
 `code/pilot/README.md`.
 
 ## What none of this affects

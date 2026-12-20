@@ -70,7 +70,7 @@ Three. All three are stated as limits in the paper itself; none is hidden.
 evaluation logged that the patch fired, and that is true: the counter is 8 on all 6,480
 knock-out rows. But the runner never wrote the field on the control arms, so it is `NaN`
 on all 12,960 of them. A check of the form `(control.ko_calls > 0).sum() == 0` passes
-regardless, because `NaN > 0` is `False` — an earlier version of `verify_e1_tables.py`
+regardless, because `NaN > 0` is `False`. an earlier version of `verify_e1_tables.py`
 did exactly that and printed "ok". It now reports those rows as **UNPROVEN** instead.
 
 What this does and does not mean: the patch is *known* to have fired where it should; it

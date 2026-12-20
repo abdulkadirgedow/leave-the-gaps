@@ -24,8 +24,8 @@ cell with the shipped table.
 | ECE (10 bins) | 9 | 6.8e-13 |
 | Brier | 14 | 3.5e-13 |
 
-Across all 40 contrast-metric combinations, every exact quantity — cell means, medians,
-dataset win counts, Wilcoxon p-values and Holm-adjusted p-values — agrees to within
+Across all 40 contrast-metric combinations, every exact quantity (cell means, medians,
+dataset win counts, Wilcoxon p-values and Holm-adjusted p-values) agrees to within
 7e-13, which is floating-point summation order, not disagreement. Bootstrap interval
 endpoints agree to within 4% of the interval width, as expected from an independent draw
 of 10,000 resamples.
@@ -61,7 +61,7 @@ also agrees on Brier and ECE to 1e-7.
 
 The cause is storage precision interacting with a rank statistic. Predictions are archived
 as float32. Logistic regression on MICE-imputed data produces probabilities that saturate
-towards 0 and 1 — on `pc4` at MAR 0.3, 56 of 438 values collapse to duplicates under
+towards 0 and 1: on `pc4` at MAR 0.3, 56 of 438 values collapse to duplicates under
 float32 rounding, where TabPFN's probabilities produce no duplicates at all. AUC is
 rank-based, so each tie contributes 0.5 instead of 1.0 and the value moves; Brier and ECE
 average over the probability scale and barely notice. No other predictor is affected,
@@ -84,7 +84,7 @@ qsar-biodeg__train_test__MAR__0.1__1.npz : logreg__mice
 
 float32 rounding is monotonic: it can create ties but can never invert an order. With zero
 ties in this array, rounding cannot change its AUC. So the predictions that were scored
-and the predictions that were saved differ very slightly for this one evaluation — by
+and the predictions that were saved differ very slightly for this one evaluation, by
 enough to swap about five adjacent rank pairs, while leaving Brier identical to 1e-10.
 MICE is stochastic, and the most likely explanation is that the imputation was re-drawn
 between scoring and saving for this cell, plausibly at a checkpoint or resume boundary in
@@ -114,7 +114,7 @@ The paper's central methodological fix over the Phase 2b pilot is that every mec
 realised missingness equals its nominal rate, achieved by solving each feature's logistic
 intercept by bisection. This exercises `code/experiment/missingness.py`, lifted verbatim
 from the recovered runner, on synthetic matrices at each dataset's true row and column
-counts — the 18 feature matrices are OpenML's and are not redistributed here, and
+counts; the 18 feature matrices are OpenML's and are not redistributed here, and
 calibration is a property of the generator rather than of any particular data.
 
 | Mechanism | Nominal | Realised | Deviation | Real run's range |
@@ -129,7 +129,7 @@ runner's own assertion threshold of 0.02, and the ranges the real run produced b
 nominal rates.
 
 Run on the same dataset shapes, the Phase 2b MAR generator realises 0.0530, 0.1581 and
-0.2631 against nominal rates of 0.10, 0.30 and 0.50 — a constant ratio of 0.53. That is
+0.2631 against nominal rates of 0.10, 0.30 and 0.50, a constant ratio of 0.53. That is
 the "realised rate about half the nominal one" the paper reports, reproduced directly, and
 it is the evidence that the recovered code is the published version and the pilot is not.
 
@@ -139,8 +139,8 @@ it is the evidence that the recovered code is the published version and the pilo
 python3 -I code/analysis/verify_e1_tables.py
 ```
 
-This parses the published values straight out of `paper/tables/*.tex` — so the comparison
-is against what the paper prints, not a transcription — and checks them against
+This parses the published values straight out of `paper/tables/*.tex`, so the comparison
+is against what the paper prints rather than a transcription, then checks them against
 `data/rev9/analysis_out/`.
 
 | Table | Values compared | Agree |
@@ -152,7 +152,7 @@ is against what the paper prints, not a transcription — and checks them agains
 It also audits the run itself:
 
 - **19,440 E1 evaluations** over three arms, five splits, eighteen datasets, four
-  mechanisms, three rates and two scenarios — the design the paper claims.
+  mechanisms, three rates and two scenarios, the design the paper claims.
 - **The knock-out provably fired.** The runner logged a per-row `ko_calls` counter. All
   6,480 knock-out rows have `ko_calls > 0`; all 12,960 built-in and mean rows have zero.
   A knock-out row with no calls would mean the ablation silently did nothing and the arm
@@ -175,7 +175,7 @@ printed place, each rounding the magnitude away from zero where the data rounds 
 
 The total is the explicable one: 0.013 is the sum of the *rounded* components
 (0.014 + (−0.001)), not the rounded total of 0.012471. None of the four changes a sign, a
-significance verdict, or whether an interval excludes zero — but a reader who runs the
+significance verdict, or whether an interval excludes zero, but a reader who runs the
 released code would get 0.012 where the table said 0.013, so all four have been corrected
 in `paper/tables/tab08_decomp.tex`.
 
