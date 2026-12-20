@@ -1,0 +1,43 @@
+{
+  "title": "Leave the Gaps: Deployment-Time Missingness and the Hidden Cost of Imputation in Tabular Foundation Models — experiment code and artefacts",
+  "upload_type": "software",
+  "creators": [
+    {
+      "name": "Gedow, Abdulkadir Salad",
+      "affiliation": "Department of Software Engineering, Daffodil International University, Dhaka, Bangladesh"
+    },
+    {
+      "name": "Kader, Md. Abdul",
+      "affiliation": "Department of Software Engineering, Daffodil International University, Dhaka, Bangladesh"
+    },
+    {
+      "name": "Nasser, Abdullah B",
+      "affiliation": "School of Technology and Innovation, University of Vaasa, Vaasa, Finland"
+    },
+    {
+      "name": "Sayeed, Md Shohel",
+      "affiliation": "Faculty of Information Science and Technology, Multimedia University, Melaka, Malaysia"
+    }
+  ],
+  "description": "<p>Experiment code, row-level predictions, split indices, the environment record and the generated statistical tables for a study comparing a tabular foundation model's built-in missing-value pathway with external imputation under four rate-matched missingness mechanisms on 18 OpenML datasets.</p><p>Row-level predictions are released for all 38,232 evaluations: 12,960 in the original run and 25,272 across the three revision experiments. The archive also contains verification scripts that recompute every published contrast from the row-level results and check the paper's printed tables against the released data; none of them requires a GPU.</p><p>At this version: 35 of 35 artefacts named in the paper's Appendix E are present, 46 of 46 numbers quoted in the running text agree with the released data, the decomposition identity is additive with residual exactly 0, and an independent re-derivation of the statistical analysis agrees with the shipped tables to 7e-13. EVIDENCE.md maps every claim in the paper to the file that produces it and names the three places where the evidence is weaker than it reads.</p><p>The 18 source datasets are public on OpenML and are not redistributed here; only derived outputs, outcome labels and row indices are. Code is MIT licensed; data is CC BY 4.0.</p>",
+  "license": "mit",
+  "access_right": "open",
+  "keywords": [
+    "missing data",
+    "deployment-time missingness",
+    "data quality",
+    "model evaluation",
+    "tabular foundation models",
+    "missingness indicator",
+    "imputation",
+    "TabPFN"
+  ],
+  "language": "eng",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/abdulkadirgedow/leave-the-gaps",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ]
+}
